@@ -45,7 +45,7 @@ La lista de agentes no reemplaza a la de LLMs. ASI01 conversa con LLM01; ASI02 y
 |---|---|---|---|---|
 | ASI01:2026 | Agent Goal Hijack | parcial | el mismo filtro que LLM01 | En el chat, la frase directa no llega al modelo. En IL2.3, un handoff hacia otro especialista no pasa por ese filtro. |
 | ASI02:2026 | Tool Misuse and Exploitation | en la defensa | IL2.2, permiso de cada tool | El deploy no tiene tools. Si se enchufa `create_agent`, cada una lleva el alcance justo. |
-| ASI03:2026 | Identity and Privilege Abuse | aplicado | la key vive en el backend; en AWS, `LabRole` | El navegador no recibe `GROQ_API_KEY`. La imagen no lleva claves de AWS. |
+| ASI03:2026 | Identity and Privilege Abuse | aplicado | `os.getenv("GROQ_API_KEY")` solo en `deploy/backend/agent.py` | El script comprueba que el frontend lee `False` y el backend `True`. El rol `LabRole` de AWS no está verificado en este repo. |
 | ASI04:2026 | Agentic Supply Chain | en la defensa | un servidor MCP de IL2.2 | `uv.lock` cubre librerías (LLM04). Un tool MCP entra en runtime y no se firma. |
 | ASI05:2026 | Unexpected Code Execution | aplicado | lista blanca de nodos AST en IL3.3 | Misma evidencia que LLM10: aritmética sí, otra llamada no. |
 | ASI06:2026 | Memory and Context Poisoning | parcial | `validar_conversacion`; `thread_id` de IL2.2 | Juntar los turnos cierra la frase partida. No revisa un hilo ya guardado en el checkpointer. |

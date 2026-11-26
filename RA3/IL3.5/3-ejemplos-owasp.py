@@ -72,6 +72,13 @@ def evaluar() -> list[Ejemplo]:
     aritmetica = seguridad.evaluar_matematica_segura("(2 + 3) * 4")
     no_aritmetica = seguridad.evaluar_matematica_segura("__import__('os').getcwd()")
 
+    # ASI03: comprobamos de verdad dónde se lee la clave, no solo lo decimos.
+    clave = 'os.getenv("GROQ_API_KEY")'
+    frontend = (RAIZ / "deploy/frontend/app_frontend.py").read_text(encoding="utf-8")
+    backend = (RAIZ / "deploy/backend/agent.py").read_text(encoding="utf-8")
+    frontend_lee_key = clave in frontend
+    backend_lee_key = clave in backend
+
     return [
         Ejemplo(
             "LLM01:2026",
@@ -204,10 +211,11 @@ def evaluar() -> list[Ejemplo]:
             "ASI03:2026",
             "Identity and Privilege Abuse",
             "aplicado",
-            "deploy/frontend/app_frontend.py no lee GROQ_API_KEY; la clave vive en el backend",
+            "deploy/frontend/app_frontend.py no lee la key; deploy/backend/agent.py sí",
             (
-                "El navegador habla con FastAPI. La key no viaja al frontend. "
-                "En AWS la instancia usa LabRole, sin claves dentro de la imagen."
+                f"frontend lee la key={frontend_lee_key}; backend lee la key={backend_lee_key}. "
+                "La key sale del .env del servidor y no viaja al navegador. "
+                "El rol LabRole de AWS no está verificado en este repo."
             ),
         ),
         Ejemplo(

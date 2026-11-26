@@ -85,9 +85,9 @@ curl -s -X POST localhost:8000/chat -H 'content-type: application/json' \
 ```
 
 Lo que hay que poder señalar en pantalla: la inyección vuelve `bloqueado: true`
-y el correo no aparece ni en la respuesta ni en `/metrics` (sale
-`CORREO_ELECTRONICO_REDACTADO`). Después de la segunda llamada, `bloqueados`
-sube en `/metrics`.
+y el correo no aparece en la respuesta (sale `CORREO_ELECTRONICO_REDACTADO`).
+`bloqueados` sube con esa **primera** llamada, no con la redacción del correo:
+`/metrics` cuenta bloqueos, no PII redactada.
 
 Con Docker y HTTPS el mismo recorrido está en [`deploy/README.md`](../deploy/README.md).
 El paso a AWS está en [`IL3.5/1-deploy-aws-paso-a-paso.md`](IL3.5/1-deploy-aws-paso-a-paso.md).
